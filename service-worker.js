@@ -1,6 +1,6 @@
 /* Herd Mentality service worker: cache the app shell, serve cache-first. */
 // Bump this whenever any cached file changes so installed apps pick up the update.
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 const CACHE_NAME = 'herd-mentality-' + CACHE_VERSION;
 
 const APP_SHELL = [
@@ -19,8 +19,13 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' }))))
   );
+});
+
+// the page asks for this when the player taps the update banner
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {

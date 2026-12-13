@@ -29,6 +29,7 @@
           <button id="btn-howto" class="btn btn-secondary" type="button">How to Play</button>
         </div>
       </div>
+      <button id="update-banner" class="btn btn-primary update-banner" type="button" hidden>New version available. Tap to update</button>
     </section>
 
     <!-- B. How to Play -->
@@ -114,7 +115,37 @@
   <script>
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('service-worker.js').catch(function () {});
+        var banner = document.getElementById('update-banner');
+        var updating = false;
+
+        // only reload when the player asked for the update
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (updating) location.reload();
+        });
+
+        navigator.serviceWorker.register('service-worker.js').then(function (reg) {
+          function offer() {
+            // no controller means first install, not an update
+            if (!reg.waiting || !navigator.serviceWorker.controller) return;
+            banner.hidden = false;
+          }
+          banner.addEventListener('click', function () {
+            updating = true;
+            if (reg.waiting) reg.waiting.postMessage('skipWaiting');
+            else location.reload();
+          });
+          reg.addEventListener('updatefound', function () {
+            var worker = reg.installing;
+            worker.addEventListener('statechange', function () {
+              if (worker.state === 'installed') offer();
+            });
+          });
+          offer();
+          // installed apps are often resumed without reloading, so check again then
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') reg.update().catch(function () {});
+          });
+        }).catch(function () {});
       });
     }
   </script>

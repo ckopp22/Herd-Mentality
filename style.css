@@ -143,6 +143,8 @@ button:focus-visible, input:focus-visible {
   font-weight: 700;
 }
 
+.update-banner { flex-shrink: 0; align-self: center; margin-top: 0.75rem; font-size: 1rem; }
+
 /* ---------- How to play ---------- */
 .rules { padding-left: 1.4rem; line-height: 1.5; }
 .rules li { margin-bottom: 0.5rem; }
