@@ -253,6 +253,16 @@ button:focus-visible, input:focus-visible {
 .chip:disabled { opacity: 0.55; cursor: not-allowed; }
 .chip-name { font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip-coins { font-size: 1.15rem; font-weight: 900; }
+.chip-coins::before, .score-row .coins::before {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  margin-right: 0.25em;
+  vertical-align: -0.35em;
+  background: url("icons/cow-coin.png") center / contain no-repeat;
+}
+.coin-inline { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
 .chip.awarded { background: var(--gold); }
 .chip.awarded::after {
   content: "+1";

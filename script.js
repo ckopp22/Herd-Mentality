@@ -278,7 +278,7 @@
     Array.prototype.forEach.call(els.chips.querySelectorAll('.chip'), function (chip) {
       var p = findPlayer(chip.dataset.id);
       if (!p) return;
-      chip.querySelector('.chip-coins').textContent = '🪙 ' + p.coins;
+      chip.querySelector('.chip-coins').textContent = p.coins;
       chip.classList.toggle('awarded', state.roundAwards.has(p.id));
       chip.setAttribute('aria-pressed', String(state.roundAwards.has(p.id)));
       chip.setAttribute('aria-label', p.name + ', ' + p.coins + ' Cow Coins');
@@ -418,7 +418,7 @@
       n.textContent = p.name;
       var c = document.createElement('span');
       c.className = 'coins';
-      c.textContent = '🪙 ' + p.coins;
+      c.textContent = p.coins;
       li.appendChild(r);
       li.appendChild(n);
       li.appendChild(c);
