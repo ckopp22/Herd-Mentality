@@ -1,6 +1,6 @@
 /* Herd Mentality service worker: cache the app shell, serve cache-first. */
 // Bump this whenever any cached file changes so installed apps pick up the update.
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE_NAME = 'herd-mentality-' + CACHE_VERSION;
 
 const APP_SHELL = [
@@ -10,6 +10,7 @@ const APP_SHELL = [
   'script.js',
   'manifest.json',
   'data/prompts.js',
+  'icons/cow.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png'

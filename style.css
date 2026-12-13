@@ -123,9 +123,11 @@ button:focus-visible, input:focus-visible {
   text-align: center;
   gap: 0.5rem;
 }
-.logo { font-size: 5rem; line-height: 1; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.2)); }
+.logo { width: min(70vw, 34vh, 300px); height: auto; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.2)); }
 .title {
   margin: 0.25rem 0 0;
+  padding: 0 var(--tap); /* clear the corner sound button */
+  text-align: center;
   font-size: clamp(2.6rem, 11vw, 4.5rem);
   line-height: 0.95;
   color: var(--milk);
@@ -320,7 +322,7 @@ button:focus-visible, input:focus-visible {
   .prompt-area { grid-column: 1; grid-row: 2 / 4; flex-direction: row; gap: 1.25rem; }
   .chips { grid-column: 2; grid-row: 2; align-content: start; }
   .next-zone { grid-column: 2; grid-row: 3; min-height: 4.5rem; flex-basis: auto; }
-  .logo { font-size: 3rem; }
+  .logo { width: min(30vw, 45vh); }
   .title { font-size: 2.4rem; }
   .menu-body { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; }
 }
